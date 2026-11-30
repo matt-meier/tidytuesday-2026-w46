@@ -1,0 +1,446 @@
+/* ==========================================================================
+   TidyTuesday 2026 Week 46: Cholesterol & Mortality Age Flip
+   Mobile-first editorial stylesheet (expands cleanly to 1201 x 741 desktop)
+   ========================================================================== */
+
+:root {
+  --canvas-bg: #FAF8F5;
+  --ink-primary: #1F2933;
+  --ink-secondary: #4A5568;
+  --ink-muted: #6B7280;
+  --accent-young: #C85A17;
+  --accent-old: #1B5E7A;
+  --high-zone-fill: #EFE6DC;
+  --rule-color: #D8D3C8;
+  --footer-bg: rgba(220, 230, 234, 0.88);
+  --footer-ink: #1F2933;
+  --tooltip-bg: rgba(255, 254, 251, 0.98);
+  --tooltip-border: #D8D3C8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas-bg);
+  color: var(--ink-primary);
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.editorial-canvas {
+  width: 100%;
+  max-width: 1201px;
+  margin: 0 auto;
+  background-color: var(--canvas-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 100vh;
+}
+
+.content-frame {
+  padding: 20px 16px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+/* Header & Inline Color-Coded Subtitle */
+.editorial-header {
+  margin-bottom: 10px;
+}
+
+.headline {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 6.2vw, 2.55rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  color: var(--ink-primary);
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: clamp(0.84rem, 3.4vw, 0.99rem);
+  line-height: 1.46;
+  color: var(--ink-secondary);
+  font-weight: 400;
+  max-width: 1080px;
+}
+
+.hl-young {
+  color: var(--accent-young);
+  font-weight: 700;
+}
+
+.hl-old {
+  color: var(--accent-old);
+  font-weight: 700;
+}
+
+/* Mobile-only compact series key (desktop uses direct right-end line labels) */
+.mobile-series-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 2px 0 6px 0;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.key-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.key-dot-young {
+  background-color: var(--accent-young);
+}
+
+.key-dot-old {
+  background-color: var(--accent-old);
+}
+
+/* Chart Stage */
+.chart-stage {
+  position: relative;
+  width: 100%;
+  margin: 4px 0 8px 0;
+}
+
+.status-banner {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  padding: 20px 14px;
+  border: 1px dashed var(--rule-color);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.status-banner.is-hidden {
+  display: none;
+}
+
+.status-banner.is-error {
+  color: #9B2C2C;
+  border-color: #FEB2B2;
+  background: #FFF5F5;
+}
+
+.svg-wrapper {
+  width: 100%;
+  overflow: visible;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* SVG interactive point styling */
+.point-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.point-marker {
+  transition: r 0.14s ease, stroke-width 0.14s ease;
+  pointer-events: none;
+}
+
+.point-group.is-active .point-marker {
+  stroke: var(--canvas-bg);
+  stroke-width: 2.5;
+}
+
+.hover-guide {
+  stroke: #B8B1A3;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.hover-guide.is-visible {
+  opacity: 0.85;
+}
+
+/* Editorial Notes Band (Strictly outside plot area, no boxes) */
+.editorial-notes {
+  border-top: 1px solid var(--rule-color);
+  padding-top: 12px;
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.note-block p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--ink-secondary);
+}
+
+.note-lead {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+/* Branded Footer (Matt Meier standard: 0 50px 0 50px, regular weight, 45px desktop) */
+.branded-footer {
+  width: 100%;
+  min-height: 45px;
+  background-color: var(--footer-bg);
+  color: var(--footer-ink);
+  border-radius: 0 50px 0 50px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  padding: 8px 20px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  width: 100%;
+}
+
+.footer-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.footer-icon-link {
+  color: var(--footer-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.footer-icon-link:hover,
+.footer-icon-link:focus-visible {
+  opacity: 0.7;
+  transform: translateY(-1px);
+  outline: 2px solid var(--accent-old);
+  outline-offset: 2px;
+}
+
+.footer-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 0.68rem;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+  line-height: 1.35;
+  color: var(--footer-ink);
+}
+
+/* Touch-dismissible Tooltip */
+.chart-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: min(275px, calc(100vw - 20px));
+  background: var(--tooltip-bg);
+  border: 1px solid var(--tooltip-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.14);
+  padding: 11px 34px 11px 13px;
+  color: var(--ink-primary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.chart-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip-close {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.tooltip-close:hover,
+.tooltip-close:focus-visible {
+  background: rgba(31, 41, 51, 0.08);
+  color: var(--ink-primary);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .chart-tooltip.is-visible {
+    pointer-events: auto;
+  }
+
+  .tooltip-close {
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
+  }
+
+  .chart-tooltip {
+    padding-right: 40px;
+  }
+}
+
+.tt-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+}
+
+.tt-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tt-lead {
+  margin: 0 0 6px 0;
+  color: var(--ink-primary);
+}
+
+.tt-meta {
+  margin: 0;
+  padding-top: 6px;
+  border-top: 1px solid #EAE5DC;
+  font-size: 0.72rem;
+  color: var(--ink-secondary);
+}
+
+/* Tablet & Desktop Breakpoints (1201 x 741 Tableau Public fit) */
+@media (min-width: 720px) {
+  .content-frame {
+    padding: 24px 36px 10px 36px;
+  }
+
+  .mobile-series-key {
+    display: none;
+  }
+
+  .editorial-notes {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+
+  .branded-footer {
+    height: 45px;
+    min-height: 45px;
+    padding: 0 28px;
+    margin-top: 10px;
+    margin-bottom: 22px;
+  }
+
+  .footer-inner {
+    flex-wrap: nowrap;
+    gap: 14px;
+  }
+
+  .footer-icon-link {
+    width: 24px;
+    height: 24px;
+  }
+
+  .footer-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.75px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-canvas {
+    min-height: 741px;
+    height: 741px;
+  }
+
+  .content-frame {
+    padding: 22px 42px 8px 42px;
+  }
+
+  .headline {
+    font-size: 2.38rem;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 0.94rem;
+    line-height: 1.44;
+  }
+
+  .chart-stage {
+    margin: 4px 0 4px 0;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .note-block p {
+    font-size: 0.80rem;
+    line-height: 1.44;
+  }
+
+  .branded-footer {
+    margin-top: 8px;
+    margin-bottom: 22px;
+  }
+}

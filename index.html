@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>High Cholesterol Hurts Before 60. After 60, the Risk Flips. | TidyTuesday 2026 Week 46</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="editorial-canvas" id="app-canvas">
+    <div class="content-frame">
+      <header class="editorial-header">
+        <h1 class="headline">HIGH CHOLESTEROL HURTS BEFORE 60. AFTER 60, THE RISK FLIPS.</h1>
+        <p class="subtitle">
+          Age-adjusted all-cause mortality across 52,678 US adults, indexed to each group's 200-219 mg/dL baseline (1.0x).
+          <span class="hl-young">Adults 18-59</span> follow a U-curve as high cholesterol lifts risk 46%.
+          <span class="hl-old">Adults 60+</span> slope downward, with lowest cholesterol carrying highest mortality.
+        </p>
+      </header>
+
+      <section class="chart-stage" aria-label="Relative mortality risk by total cholesterol and age group">
+        <div class="mobile-series-key" aria-hidden="true">
+          <span class="key-item"><span class="key-dot key-dot-young"></span>Adults 18-59 (baseline 3.3 / 1k PY)</span>
+          <span class="key-item"><span class="key-dot key-dot-old"></span>Adults 60+ (baseline 43.5 / 1k PY)</span>
+        </div>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          Loading NHANES mortality data...
+        </div>
+
+        <div class="svg-wrapper" id="chart-container"></div>
+      </section>
+
+      <section class="editorial-notes" aria-label="Analytical notes">
+        <article class="note-block">
+          <p>
+            <strong class="note-lead">Why low cholesterol looks risky:</strong>
+            Low levels in both groups reflect underlying illness, frailty, and unmeasured statin use among high-risk cardiac patients (55.4 deaths per 1,000 person-years at &lt;140 mg/dL in ages 60+).
+          </p>
+        </article>
+        <article class="note-block">
+          <p>
+            <strong class="note-lead">Where the age curve diverges:</strong>
+            At 260+ mg/dL, adults 18-59 face 46% higher mortality and nearly double the heart-disease death rate (1.2 vs 0.7 per 1,000 person-years). Adults 60+ drop to 39.0 per 1,000 person-years.
+          </p>
+        </article>
+      </section>
+    </div>
+
+    <footer class="branded-footer" aria-label="Attribution and data source">
+      <div class="footer-inner">
+        <div class="footer-icons">
+          <a
+            href="https://www.linkedin.com/in/meier2k8/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-icon-link"
+            aria-label="Matt Meier on LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a
+            href="https://public.tableau.com/app/profile/matt5450/vizzes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-icon-link"
+            aria-label="Matt Meier on Tableau Public"
+          >
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <rect x="11.15" y="1.5" width="1.7" height="5.2" rx="0.4"/>
+              <rect x="9.4" y="3.25" width="5.2" height="1.7" rx="0.4"/>
+              <rect x="11.15" y="17.3" width="1.7" height="5.2" rx="0.4"/>
+              <rect x="9.4" y="19.05" width="5.2" height="1.7" rx="0.4"/>
+              <rect x="1.5" y="11.15" width="5.2" height="1.7" rx="0.4"/>
+              <rect x="3.25" y="9.4" width="1.7" height="5.2" rx="0.4"/>
+              <rect x="17.3" y="11.15" width="5.2" height="1.7" rx="0.4"/>
+              <rect x="19.05" y="9.4" width="1.7" height="5.2" rx="0.4"/>
+              <rect x="10.95" y="7.8" width="2.1" height="8.4" rx="0.45"/>
+              <rect x="7.8" y="10.95" width="8.4" height="2.1" rx="0.45"/>
+              <rect x="5.45" y="4.2" width="1.4" height="3.9" rx="0.3"/>
+              <rect x="4.2" y="5.45" width="3.9" height="1.4" rx="0.3"/>
+              <rect x="17.15" y="4.2" width="1.4" height="3.9" rx="0.3"/>
+              <rect x="15.9" y="5.45" width="3.9" height="1.4" rx="0.3"/>
+              <rect x="5.45" y="15.9" width="1.4" height="3.9" rx="0.3"/>
+              <rect x="4.2" y="17.15" width="3.9" height="1.4" rx="0.3"/>
+              <rect x="17.15" y="15.9" width="1.4" height="3.9" rx="0.3"/>
+              <rect x="15.9" y="17.15" width="3.9" height="1.4" rx="0.3"/>
+            </svg>
+          </a>
+        </div>
+        <span class="footer-text">CREATED BY MATT MEIER &nbsp;|&nbsp; #TIDYTUESDAY 2026 WEEK 46 &nbsp;|&nbsp; SOURCE: CDC / NCHS (NHANES 1999-2018)</span>
+      </div>
+    </footer>
+  </main>
+
+  <div id="chart-tooltip" class="chart-tooltip" role="dialog" aria-hidden="true">
+    <button type="button" id="tooltip-close" class="tooltip-close" aria-label="Close details">&times;</button>
+    <div id="tooltip-body" class="tooltip-body"></div>
+  </div>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
